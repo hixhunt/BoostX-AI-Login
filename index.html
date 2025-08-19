@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoostX AI</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236e45e2'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #6a4feb, #8cd5d5);
+    }
+    .card {
+      background: #121316; /* ещё чуть темнее */
+    }
+    .glow {
+      background: linear-gradient(90deg, #6a4feb, #8cd5d5);
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(138, 70, 230, 0.4);
+    }
+    .glow:hover {
+      box-shadow: 0 0 25px rgba(138, 70, 230, 0.7), 0 0 40px rgba(140, 213, 213, 0.6);
+      transform: scale(1.03);
+    }
+    select {
+      background-color: #1b1c20 !important;
+      color: white;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+  <div class="card rounded-2xl shadow-2xl p-10 w-full max-w-md text-center text-white">
+    <!-- Название -->
+    <h1 class="text-3xl font-bold mb-6">BoostX AI</h1>
+    <p id="subtitle" class="mb-6">Trade made simple</p>
+
+    <!-- Выбор языка -->
+    <div class="mb-6">
+      <select id="language" class="px-4 py-2 rounded-xl w-full">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="ko">한국어</option>
+        <option value="ja">日本語</option>
+      </select>
+    </div>
+
+    <!-- Форма регистрации -->
+    <div id="registerForm">
+      <input id="nameField" type="text" placeholder="Full Name" class="w-full mb-3 px-4 py-2 rounded-xl text-black" />
+      <input id="emailFieldReg" type="email" placeholder="Email" class="w-full mb-3 px-4 py-2 rounded-xl text-black" />
+      <input id="passwordFieldReg" type="password" placeholder="Password" class="w-full mb-6 px-4 py-2 rounded-xl text-black" />
+      <a href="https://hixhunt.github.io/BoostX-AI/" id="registerBtn" class="glow block w-full text-white font-bold py-3 rounded-xl text-center">
+        Register
+      </a>
+      <button id="toLoginBtn" onclick="toggleForm()" class="mt-4 underline">Already have an account? Login</button>
+    </div>
+
+    <!-- Форма логина -->
+    <div id="loginForm" class="hidden">
+      <input id="emailFieldLogin" type="email" placeholder="Email" class="w-full mb-3 px-4 py-2 rounded-xl text-black" />
+      <input id="passwordFieldLogin" type="password" placeholder="Password" class="w-full mb-6 px-4 py-2 rounded-xl text-black" />
+      <a href="https://hixhunt.github.io/BoostX-AI/" id="loginBtn" class="glow block w-full text-white font-bold py-3 rounded-xl text-center">
+        Login
+      </a>
+      <button id="toRegisterBtn" onclick="toggleForm()" class="mt-4 underline">Don't have an account? Register</button>
+    </div>
+  </div>
+
+  <script>
+    // Переключение форм
+    function toggleForm() {
+      document.getElementById("registerForm").classList.toggle("hidden");
+      document.getElementById("loginForm").classList.toggle("hidden");
+    }
+
+    // Переводы
+    const translations = {
+      en: {
+        subtitle: "Trade made simple",
+        name: "Full Name",
+        email: "Email",
+        password: "Password",
+        register: "Register",
+        login: "Login",
+        toLogin: "Already have an account? Login",
+        toRegister: "Don't have an account? Register"
+      },
+      es: {
+        subtitle: "Comercio hecho simple",
+        name: "Nombre completo",
+        email: "Correo electrónico",
+        password: "Contraseña",
+        register: "Registrarse",
+        login: "Iniciar sesión",
+        toLogin: "¿Ya tienes una cuenta? Inicia sesión",
+        toRegister: "¿No tienes cuenta? Regístrate"
+      },
+      fr: {
+        subtitle: "Le trading simplifié",
+        name: "Nom complet",
+        email: "Email",
+        password: "Mot de passe",
+        register: "S'inscrire",
+        login: "Se connecter",
+        toLogin: "Vous avez déjà un compte ? Connexion",
+        toRegister: "Pas de compte ? Inscrivez-vous"
+      },
+      de: {
+        subtitle: "Handel leicht gemacht",
+        name: "Vollständiger Name",
+        email: "E-Mail",
+        password: "Passwort",
+        register: "Registrieren",
+        login: "Einloggen",
+        toLogin: "Schon ein Konto? Einloggen",
+        toRegister: "Noch kein Konto? Registrieren"
+      },
+      ko: {
+        subtitle: "간단한 거래",
+        name: "이름",
+        email: "이메일",
+        password: "비밀번호",
+        register: "가입하기",
+        login: "로그인",
+        toLogin: "이미 계정이 있나요? 로그인",
+        toRegister: "계정이 없으신가요? 가입하기"
+      },
+      ja: {
+        subtitle: "簡単にできる取引",
+        name: "氏名",
+        email: "メールアドレス",
+        password: "パスワード",
+        register: "登録",
+        login: "ログイン",
+        toLogin: "すでにアカウントをお持ちですか？ ログイン",
+        toRegister: "アカウントをお持ちでないですか？ 登録"
+      }
+    };
+
+    // Функция смены языка
+    function applyLanguage(lang) {
+      const t = translations[lang] || translations["en"];
+
+      document.getElementById("subtitle").innerText = t.subtitle;
+      document.getElementById("nameField").placeholder = t.name;
+      document.getElementById("emailFieldReg").placeholder = t.email;
+      document.getElementById("passwordFieldReg").placeholder = t.password;
+      document.getElementById("emailFieldLogin").placeholder = t.email;
+      document.getElementById("passwordFieldLogin").placeholder = t.password;
+      document.getElementById("registerBtn").innerText = t.register;
+      document.getElementById("loginBtn").innerText = t.login;
+      document.getElementById("toLoginBtn").innerText = t.toLogin;
+      document.getElementById("toRegisterBtn").innerText = t.toRegister;
+      document.getElementById("language").value = lang;
+    }
+
+    // Авто-определение языка браузера
+    const browserLang = navigator.language.slice(0,2);
+    const supportedLangs = ["en","es","fr","de","ko","ja"];
+    const defaultLang = supportedLangs.includes(browserLang) ? browserLang : "en";
+
+    // Применяем язык при загрузке
+    window.onload = () => {
+      applyLanguage(defaultLang);
+    };
+
+    // Обработчик ручной смены языка
+    document.getElementById("language").addEventListener("change", (e) => {
+      applyLanguage(e.target.value);
+    });
+  </script>
+</body>
+</html>
+
+
